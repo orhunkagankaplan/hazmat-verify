@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazmat Tanker Pro - Verification</title>
+    <style>
+        body {
+            background-color: #121212; /* Daha koyu, premium siyah */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            border: 1px solid #333;
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #1e1e1e, #252525);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Yeşil Tik Animasyonu */
+        .icon-container {
+            margin-bottom: 20px;
+        }
+        .icon { 
+            width: 80px; 
+            height: 80px; 
+            filter: drop-shadow(0 0 10px rgba(76, 175, 80, 0.5));
+        }
+
+        h1 { 
+            color: #4CAF50; 
+            margin: 0 0 10px 0; 
+            font-size: 24px; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        p.subtitle { 
+            color: #aaa; 
+            font-size: 14px; 
+            margin-bottom: 30px; 
+        }
+        
+        .data-group {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4CAF50; /* Sol taraf yeşil çizgi */
+            text-align: left;
+        }
+
+        .label { 
+            font-size: 11px; 
+            color: #888; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .data { 
+            font-size: 20px; 
+            font-weight: 700; 
+            color: #eee; 
+            text-transform: uppercase;
+            word-wrap: break-word;
+        }
+
+        /* --- YENİ EKLENEN KISIM: Footer & Uygulama Linki --- */
+        .app-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-text {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .store-button {
+            display: flex;
+            align-items: center;
+            background-color: #000;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 8px 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .store-button:hover {
+            border-color: #4CAF50;
+            transform: translateY(-2px);
+        }
+
+        .app-logo-small {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            margin-right: 10px;
+        }
+
+        .store-text-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .store-label { font-size: 9px; color: #aaa; }
+        .store-name { font-size: 14px; font-weight: bold; color: #fff; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="icon-container">
+        <img src="verified.png" alt="Verified" class="icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div style="font-size: 80px; display:none;">✅</div>
+    </div>
+    
+    <h1>Certificate Verified</h1>
+    <p class="subtitle">Official Hazmat Tanker Pro Database</p>
+    
+    <div class="data-group">
+        <div class="label">Certified Driver</div>
+        <div class="data" id="name-area">Loading...</div>
+    </div>
+
+    <div class="data-group">
+        <div class="label">Date Issued</div>
+        <div class="data" id="date-area">Loading...</div>
+    </div>
+    
+    <div class="data-group">
+        <div class="label">Certification Type</div>
+        <div class="data">CDL HAZMAT & TANKER</div>
+    </div>
+
+    <div class="app-footer">
+        <div class="footer-text">Want to get certified?</div>
+        
+        <a href="https://play.google.com/store/apps/details?id=com.senin.paket.adin" target="_blank" class="store-button">
+            <img src="app_logo.png" alt="App Logo" class="app-logo-small" onerror="this.src='https://via.placeholder.com/30'">
+            
+            <div class="store-text-group">
+                <span class="store-label">Download on</span>
+                <span class="store-name">Google Play</span>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    // URL Parametre Sihirbazı
+    const params = new URLSearchParams(window.location.search);
+    
+    const name = params.get("name") || "Unknown Driver";
+    document.getElementById("name-area").innerText = name;
+
+    const date = params.get("date") || new Date().toLocaleDateString();
+    document.getElementById("date-area").innerText = date;
+</script>
+
+</body>
+</html>
